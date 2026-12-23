@@ -1,0 +1,7 @@
+{
+  "name": "Q3 CRM version 2",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:24",
+  "forwardPorts": [3000],
+  "portsAttributes": {"3000":{"label":"Q3 CRM","onAutoForward":"openBrowser"}},
+  "postStartCommand": "nohup npm start >/tmp/q3-v2.log 2>&1 </dev/null &"
+}

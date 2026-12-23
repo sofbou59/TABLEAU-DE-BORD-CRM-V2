@@ -1,0 +1,110 @@
+[
+  {
+    "id": "connaissance",
+    "label": "Le client a été rencontré pour prendre connaissance de ses besoins et découvrir l’entreprise.",
+    "risk": false,
+    "expected": "oui"
+  },
+  {
+    "id": "risque_activite",
+    "label": "Activité",
+    "risk": true
+  },
+  {
+    "id": "risque_juridique",
+    "label": "Caractéristiques juridiques (structure, détenteurs du capital, dirigeants)",
+    "risk": true
+  },
+  {
+    "id": "risque_si",
+    "label": "Système d’information (fiabilité, conformité, sécurité)",
+    "risk": true
+  },
+  {
+    "id": "risque_orga",
+    "label": "Organisation comptable (fonction comptable, qualification, qualité des travaux)",
+    "risk": true
+  },
+  {
+    "id": "risque_historique",
+    "label": "Historique fiscal et social (contrôles fiscaux, contrôles URSSAF)",
+    "risk": true
+  },
+  {
+    "id": "besoin_repartition",
+    "label": "Répartition des travaux comptables entre le client et le cabinet",
+    "risk": false,
+    "expected": "oui"
+  },
+  {
+    "id": "besoin_volume",
+    "label": "Volume d’écritures comptables",
+    "risk": false,
+    "expected": "oui"
+  },
+  {
+    "id": "besoin_specificites",
+    "label": "Spécificités comptables, fiscales et sociales de l’activité",
+    "risk": false,
+    "expected": "oui"
+  },
+  {
+    "id": "besoin_delais",
+    "label": "Délais spécifiques à respecter",
+    "risk": false,
+    "expected": "oui"
+  },
+  {
+    "id": "independance",
+    "label": "Le cabinet est indépendant vis-à-vis du client.",
+    "risk": false,
+    "expected": "oui"
+  },
+  {
+    "id": "competence",
+    "label": "Le cabinet a la compétence pour réaliser cette mission.",
+    "risk": false,
+    "expected": "oui"
+  },
+  {
+    "id": "moyens",
+    "label": "Le cabinet a les moyens d’assurer la mission dans de bonnes conditions (délais).",
+    "risk": false,
+    "expected": "oui"
+  },
+  {
+    "id": "lcb_coherence",
+    "label": "L’activité, les flux et l’origine des fonds paraissent cohérents et licites.",
+    "risk": false,
+    "expected": "oui"
+  },
+  {
+    "id": "lcb_ppe",
+    "label": "Le dirigeant ou un bénéficiaire effectif est une personne politiquement exposée ou lié à un pays à risque.",
+    "risk": false,
+    "expected": "non"
+  },
+  {
+    "id": "identite",
+    "label": "Un document d’identité du ou des dirigeants a été demandé, reçu et vérifié.",
+    "risk": false,
+    "expected": "oui"
+  },
+  {
+    "id": "confrere_deja",
+    "label": "Le client fait déjà appel à un professionnel de l’expertise comptable.",
+    "risk": false
+  },
+  {
+    "id": "confrere_lettre",
+    "label": "La lettre au confrère (art. 163 du code de déontologie) a été envoyée.",
+    "risk": false,
+    "expected": "oui"
+  },
+  {
+    "id": "confrere_opposition",
+    "label": "Le confrère s’oppose à notre entrée en fonction ou a formulé des remarques.",
+    "risk": false,
+    "expected": "non"
+  }
+]

@@ -1,0 +1,22 @@
+[
+  [
+    "E",
+    "COMPTA_FISC",
+    "Mission de présentation des comptes (Socle comptable & fiscal)"
+  ],
+  [
+    "S",
+    "SOCIAL_PAIE",
+    "Pôle Social & Gestion de la paie (À titre indicatif)"
+  ],
+  [
+    "E",
+    "JURIDIQUE_AGO",
+    "Secrétariat juridique annuel (Approbation des comptes)"
+  ],
+  [
+    "E",
+    "JURIDIQUE_EXTRAS",
+    "Extras juridiques exceptionnels (Transfert de siège, statuts, etc.)"
+  ]
+]
