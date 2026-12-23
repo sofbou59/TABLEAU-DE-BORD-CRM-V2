@@ -1,24 +1,19 @@
-# Q3 CRM · Version 2
+# Q3 · Cabinet V2
 
-Projet de test indépendant. Le dossier frontend contient l’interface et le logo. Le dossier backend contient le serveur, les données de référence et les tests.
+Deux espaces privés avec l'interface historique de prise d'appel, les rendez-vous, l'acceptation, les honoraires, les pièces, les lettres de mission, la signature, le tableau de suivi, les tickets, l'agenda, les temps et les réglages.
 
-[Créer un Codespace Q3 V2](https://codespaces.new/sofbou59/TABLEAU-DE-BORD-CRM-V2?ref=main)
+## Ouvrir le cabinet
 
-Choisir main et garder le port 3000 privé. Le conteneur lance le serveur au démarrage. Si nécessaire, ouvrir Ports puis le lien du port 3000. Pour un lancement manuel, utiliser npm start avec Node 24. Tests avec npm test.
+Dans Codespaces, ouvrir Ports puis 3000 pour Q3 Expertise ou 3001 pour Q3 Social. Garder les deux ports privés. Au premier lancement, saisir dans le terminal `npm run codes` et utiliser le code de l'espace concerné pour créer son premier administrateur. Les codes sont confidentiels. Ne jamais les envoyer par messagerie. Un compte doit exister dans chaque espace utilisé. Le passage entre espaces est réservé aux comptes habilités des deux côtés.
 
-Mode administrateur sans authentification applicative. Réserver aux données fictives. La base SQLite reste dans le Codespace et ne fait pas partie du dépôt.
+En cas de démarrage incomplet, lancer `bash scripts/codespace-start.sh`. Utiliser Node 24, npm ci, npm run lint, npm run build et npm test pour la recette. LibreOffice est nécessaire pour certaines conversions de documents.
 
-## Parcours
+## Données
 
-Créer un client commun puis affecter des collaborateurs et des honoraires distincts. Dans Acceptation, tracer la consultation manuelle du registre via le compte habilité de l’Ordre. Les habilitations sont déclaratives. Q3 ne vérifie pas les délégations. Les tâches juridiques de Q3 Expertise et le lien vers Societe.com ne transmettent aucune donnée du dossier.
+Base de recette indépendante de la V1. La fiche de démonstration historique est conservée. Aucun compte de la V1 ni dossier de production n'est importé. Le fichier du premier prototype q3.sqlite n’est pas utilisé.
 
-La rédaction gratuite propose uniquement des modèles isolés à copier. Compléter les variables dans le cabinet. Les API, MCP, Paperasse, la signature, Silae et Pennylane ne sont pas connectés.
+Le SIREN commun relie les champs d’identité, de siège et de représentant des deux dossiers. Chaque espace garde ses affectations, ses données de mission, ses documents et ses montants. Il faut ouvrir le dossier dans chaque structure. La synchronisation ne couvre pas les sociétés sans SIREN. Les données résident dans data et data-paie. Protéger les deux répertoires, y compris les clés et data/identites.sqlite. La remise à zéro d'une structure ne purge pas le référentiel commun.
 
-## Volumes sociaux
+## Recette
 
-Créer un dossier social fictif 000000001 et une prestation BP avec prix. Dans Prestations, coller ces deux lignes.
-
-    siren;mois;code;quantite
-    000000001;2026-10;BP;20
-
-Les lignes sont préparées localement. Aucune facture n’est émise.
+Les modèles, tarifs et libellés historiques sont à contrôler avant usage professionnel. L'import social accepte le format siren;mois;code;quantite avec un mois AAAA-MM et un code d’acte social. Aucune connexion directe à Silae n’est incluse. Configurer séparément les services externes avant utilisation. Les modèles neutres de rédaction ne transmettent pas les données du cabinet.

@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+  
+  .font-mono, .tabular-nums {
+    font-family: 'JetBrains Mono', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Print styles for authentic official Mandats & Mission Letter */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+
+  /* Hide screen-only interactive UI */
+  .no-print, header, aside, nav, button, .screen-only {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-page {
+    page-break-after: always;
+    break-after: page;
+    padding: 15mm 20mm;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 210mm;
+    box-sizing: border-box;
+  }
+
+  .print-page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  @page {
+    size: A4;
+    margin: 10mm 12mm;
+  }
+}
+
+
+/* Q3 V2 : hiérarchie et densité de l'espace de travail historique */
+:root{--accent:#245edf;--nav:#0d203c;--selected:#1c3e69;--hint:#6ad7fa}
+:root[data-structure=social]{--accent:#007c69;--nav:#082e32;--selected:#105148;--hint:#7ae5c4}
+.q3-nav{background:var(--nav);scrollbar-width:thin;scrollbar-color:#466389 transparent}
+.q3-nav nav button[class*="1d3a63"]{background:var(--selected);box-shadow:inset 3px 0 var(--hint)}
+.q3-nav .text-cyan-400{color:var(--hint)}
+.q3-context{background:linear-gradient(112deg,var(--nav),var(--selected));box-shadow:0 3px 9px #0f24481a}
+.q3-context select{width:min(310px,100%);text-overflow:ellipsis}
+:root[data-structure=social] :is(.bg-blue-600,.bg-blue-700){background-color:var(--accent)}
+:root[data-structure=social] .text-blue-700{color:var(--accent)}
+button:focus-visible,a:focus-visible{outline:3px solid #38bdf8;outline-offset:2px}
+@media(max-width:1370px){.q3-nav{width:205px}.q3-nav nav{padding:9px}.q3-nav nav button{padding:9px}.q3-nav>div:first-child>div:first-child{padding:13px}.q3-context{flex-wrap:wrap;gap:8px}.q3-context>div:first-child{flex:1 1 100%}.q3-context>div:nth-child(2){flex-wrap:wrap;flex-shrink:1}.q3-context button{padding:6px 10px}main.flex-1{padding:12px}}
+@media(max-width:760px){.q3-nav{width:160px}.q3-nav nav button{gap:4px;padding:7px}.q3-nav nav{font-size:11px}}

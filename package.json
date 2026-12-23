@@ -1,1 +1,46 @@
-{"name":"q3-crm","private":true,"type":"module","engines":{"node":">=24"},"scripts":{"start":"node backend/server.js","test":"node --test backend/test.js"}}
+{
+  "name": "q3-expertise-crm",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "codes": "bash scripts/codes.sh",
+    "dev": "tsx backend/index.ts",
+    "build": "vite build && npm run build:server",
+    "build:server": "esbuild backend/index.ts backend/manageUsers.ts --bundle --platform=node --format=esm --packages=external --outdir=dist-server --out-extension:.js=.mjs",
+    "start": "bash scripts/espaces.sh",
+    "users": "node dist-server/manageUsers.mjs",
+    "users:dev": "tsx backend/manageUsers.ts",
+    "clean": "rm -rf dist dist-server",
+    "lint": "tsc --noEmit",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "0.133.0",
+    "express": "^4.21.2",
+    "jszip": "^3.10.2",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
+  },
+  "devDependencies": {
+    "@azure/msal-browser": "3.30.0",
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.14.0",
+    "@types/qrcode": "1.5.5",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.1",
+    "esbuild": "^0.28.0",
+    "lucide-react": "^0.546.0",
+    "qrcode": "1.5.4",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "tailwindcss": "^4.3.3",
+    "tsx": "^4.21.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.0"
+  },
+  "engines": {
+    "node": ">=20.11"
+  }
+}
