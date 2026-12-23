@@ -57,7 +57,7 @@ async function sync(body,target=entity){
  busy=true
  $('error').textContent=''
  try{
- const r=await fetch('/api/'+target,{method:body?'POST':'GET',headers:{'X-Q3':'admin'},body:JSON.stringify(body)})
+ const r=await fetch('/api/'+target,{method:body?'POST':'GET',headers:{'X-Q3':'admin'},body:body ? JSON.stringify(body) : undefined})
  if(!r.ok)throw Error(await r.text())
  data=await r.json()
  if(target!==entity){page='Accueil';current=null;entity=target}
