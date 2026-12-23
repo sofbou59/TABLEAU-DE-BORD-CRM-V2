@@ -1,3 +1,7 @@
+import {Day,type Jump} from './components/Workspace';
+import {etapeCourante} from './components/ProspectsSuiviView';
+import {apiJson} from './serverSync';
+const weekEvents=(du:string,au:string)=>apiJson('/api/agenda/evenements?du='+du+'&au='+au);
 import { AgoView } from './components/AgoView';
 import { OperationsJuridiquesPanel } from './components/OperationsJuridiquesPanel';
 import { ProspectsSuiviView } from './components/ProspectsSuiviView';
@@ -101,7 +105,8 @@ export default function App() {
   const [show2faSetup, setShow2faSetup] = useState(false);
   const [currentView, setCurrentView] = useState<
     'prospects' | 'portefeuille' | 'dossier_client' | 'controle' | 'mandats' | 'settings' | 'emails' | 'ago' | 'tickets' | 'temps' | 'appel_client' | 'recherche' | 'agenda' | 'prospects_suivi' | 'juridique'
-  >('prospects');
+    | 'today'
+  >('today');
   const [mailQueue, setMailQueue] = useState<MailQueueItem[]>(readMailQueue);
   useEffect(() => {
     const reload = () => setMailQueue(readMailQueue());
@@ -353,6 +358,14 @@ export default function App() {
     window.addEventListener('q3:appel-client', on);
     return () => window.removeEventListener('q3:appel-client', on);
   }, []);
+  const [focusTicket,setFocusTicket]=useState<string>();
+  const [newDraft,setNewDraft]=useState(false);
+  const go:Jump=(view,id,stage,ticket)=>{
+    setFocusTicket(ticket);setAppelEntrant(undefined);setNewDraft(false);
+    if(id!=null){setSelectedProspectId(id);if(stage)sessionStorage.setItem('q3_etape_'+id,String(stage))}
+    if(view==='recherche')setRechercheDossier(undefined);
+    setCurrentView(view);window.scrollTo(0,0)
+  };
   const myOpenTickets = tickets.filter((t) => t.assigneA === getServerIdentity()?.profileId && (t.statut === 'a_faire' || t.statut === 'en_cours')).length;
 
   // Count global anomalies for sidebar notification badge
@@ -361,14 +374,11 @@ export default function App() {
   }, 0);
 
   return (
-    <div className="min-h-screen bg-[#edf2f7] flex font-sans text-slate-900 antialiased">
+    <div className="studio">
       {/* 1. Left Sidebar Navigation */}
       <Sidebar
         currentView={currentView}
-        onNavigate={(view) => {
-          if (view === 'recherche') setRechercheDossier(undefined);
-          setCurrentView(view);
-        }}
+        onNavigate={go}
         anomaliesCount={totalAnomaliesCount}
         mailQueueCount={myPendingMails(mailQueue, prospects).length}
         ticketsCount={myOpenTickets}
@@ -383,6 +393,7 @@ export default function App() {
 
       {/* 2. Main Content Viewport */}
       <main className="flex-1 min-w-0 p-4 lg:p-5 overflow-y-auto">
+        {currentView==='today'&&<Day prospects={prospects} tickets={tickets.filter(t=>t.assigneA===getServerIdentity()?.profileId&&(t.statut==='a_faire'||t.statut==='en_cours'))} mails={myPendingMails(mailQueue,prospects)} firstName={currentUser.prenom} go={go} step={etapeCourante} events={weekEvents} newFile={()=>{go('prospects');setNewDraft(true)}}/>}
         {isAdmin && (getServerIdentity()?.pendingPasswordRequests || 0) > 0 && currentView !== 'settings' && (
           <button
             onClick={() => setCurrentView('settings')}
@@ -396,7 +407,7 @@ export default function App() {
             Aucun prospect ni client enregistré pour le moment.
           </div>
         )}
-        {currentView === 'tickets' && <TicketsView prospects={prospects} />}
+        {currentView === 'tickets' && <TicketsView initialId={focusTicket} prospects={prospects} />}
         {currentView === 'agenda' && <AgendaView />}
         {currentView === 'recherche' && (
           <RechercheView
@@ -528,7 +539,7 @@ export default function App() {
         )}
         {/* VUE 1 : PROSPECTS (Pipeline & Saisie progressive séquentielle) */}
         {currentView === 'prospects' && (
-          <CrmProspectsView
+          <CrmProspectsView newDraft={newDraft} onDraftOpened={()=>setNewDraft(false)}
             prospects={prospects}
             selectedProspect={selectedProspect}
             currentUser={currentUser}

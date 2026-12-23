@@ -35,7 +35,7 @@ const fr = (iso?: string) => (iso ? new Date(iso).toLocaleDateString('fr-FR') : 
  * Tickets internes (remplacent les e-mails entre collègues) : tableau en 4 colonnes, sans glisser-déposer —
  * un bouton par action. Chacun voit les tickets qui lui sont attribués et ceux qu'il a créés.
  */
-export const TicketsView: React.FC<{ prospects: ProspectClient[] }> = ({ prospects }) => {
+export const TicketsView: React.FC<{ prospects: ProspectClient[];initialId?:string }> = ({ prospects,initialId }) => {
   const me = getServerIdentity()?.profileId || '';
   const isAdmin = getServerIdentity()?.role === 'admin';
   const { tickets, error } = useTickets();
@@ -47,7 +47,7 @@ export const TicketsView: React.FC<{ prospects: ProspectClient[] }> = ({ prospec
   const [fClient, setFClient] = useState('');
   const [fDu, setFDu] = useState('');
   const [fAu, setFAu] = useState('');
-  const [open, setOpen] = useState<string | null>(null);
+  const [open, setOpen] = useState<string | null>(initialId||null);
   const [creating, setCreating] = useState(false);
   const [over, setOver] = useState<TicketStatut | null>(null);
   const [overPers, setOverPers] = useState<string | null>(null);
