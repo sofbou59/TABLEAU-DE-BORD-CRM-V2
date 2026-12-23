@@ -2,14 +2,8 @@
   "name": "Q3 CRM V2",
   "image": "mcr.microsoft.com/devcontainers/javascript-node:24",
   "postCreateCommand": "npm ci --no-fund --no-audit && (sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer-nogui fonts-crosextra-carlito fonts-liberation || echo 'Conversion PDF indisponible')",
-  "postStartCommand": [
-    "bash",
-    "scripts/codespace-start.sh"
-  ],
-  "postAttachCommand": [
-    "bash",
-    "scripts/codespace-start.sh"
-  ],
+  "postStartCommand": "bash scripts/codespace-start.sh",
+  "postAttachCommand": "bash scripts/codespace-start.sh",
   "forwardPorts": [
     3000,
     3001
@@ -17,11 +11,12 @@
   "portsAttributes": {
     "3000": {
       "label": "Q3 Expertise",
-      "onAutoForward": "openBrowser"
+      "onAutoForward": "notify"
     },
     "3001": {
       "label": "Q3 Social",
       "onAutoForward": "silent"
     }
-  }
+  },
+  "waitFor": "postStartCommand"
 }
